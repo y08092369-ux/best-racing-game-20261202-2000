@@ -1,12 +1,12 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// EMBER CIRCUIT — an original top-down racing game for best-racing-game-20261202-2000
+// (Node 22, standard library only): the game is this directory's game/ folder, plain static
+// files a desktop browser loads offline (game/index.html and its ES modules, no library and
+// no network request), and the program hands it in. It copies game/ and screenshots/ from
+// beside this file to /output and writes /output/dossier.json, the summary the judge reads,
+// with the vendored make.fun library. EMBER CIRCUIT: 3 laps on a closed circuit, 4 cars
+// (the player plus 3 AI rivals), checkpoints, lap and best times, a minimap and synth audio.
+// Put the 3 or 4 PNG or JPEG screenshots in screenshots/ (the first by name is the cover)
+// and run it.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -49,6 +49,12 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// EMBER CIRCUIT: say what this entry handed in, so a local run shows it.
+const dossierPath = join(out, 'dossier.json');
+if (existsSync(dossierPath)) {
+  console.log(`EMBER CIRCUIT: dossier.json written (${lstatSync(dossierPath).size} bytes) for best-racing-game-20261202-2000`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
